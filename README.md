@@ -13,12 +13,11 @@
 
 ## About
 
-`test-utility` is an extension package for [**Coalesce**], inspired by the [Great Expectations package for Python](https://greatexpectations.io/). The intent is to allow Coalesce users to deploy GE-like tests in their data warehouse directly from Coalesce, vs having to add another integration with their data warehouse.
+`test-utility` is an extension package for [**Coalesce**], inspired by the [Great Expectations package for Python](https://greatexpectations.io/). The intent is to allow Coalesce users to deploy GE-like tests in their data warehouse directly from Coalesce rather than adding another integration with their data warehouse.
 
+## How to Use
 
-## How to use?
-
-Step 1: Once you install this package from Coalesce marketplace then you will need to import this package to workspace macro.
+Step 1: After you install this package from the Coalesce Marketplace, import this package into your Workspace macro.
 
 Assuming the alias you gave the package is TestUtility you would add the below Jinja.  `testUtils` could be anything.  You will use this alias to reference test macros in the imported package.
 
