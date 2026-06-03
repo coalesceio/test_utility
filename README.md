@@ -1,4 +1,4 @@
-<h1 align="center">test-utility</h1>
+<h1 align="center">Test-Utility</h1>
 <p align="center">
 </p>
 
@@ -15,7 +15,7 @@
 
 `test-utility` is an extension package for [**Coalesce**], inspired by the [Great Expectations package for Python](https://greatexpectations.io/). The intent is to allow Coalesce users to deploy GE-like tests in their data warehouse directly from Coalesce rather than adding another integration with their data warehouse.
 
-## How to Use
+## How To Use
 
 Step 1: After you install this package from the Coalesce Marketplace, import this package into your Workspace macro.
 
@@ -82,7 +82,7 @@ Lets consider, i have one table with named, TEST_TABLE.
 
 ## Available Tests
 
-### Table shape
+### Table Shape
 
 - [expect_column_to_exist](#expect_column_to_exist)
 - [expect_row_values_to_have_recent_data](#expect_row_values_to_have_recent_data)
@@ -100,13 +100,13 @@ Lets consider, i have one table with named, TEST_TABLE.
 - [expect_table_row_count_to_equal_other_table_times_factor](#expect_table_row_count_to_equal_other_table_times_factor)
 - [expect_table_row_count_to_equal](#expect_table_row_count_to_equal)
 
-### Missing values, unique values, and types
+### Missing Values, Unique Values, AND Types
 
 - [expect_column_values_to_be_of_type](#expect_column_values_to_be_of_type)
 - [expect_column_values_to_be_in_type_list](#expect_column_values_to_be_in_type_list)
 - [expect_column_values_to_have_consistent_casing](#expect_column_values_to_have_consistent_casing)
 
-### Sets and ranges
+### Sets AND RanGEs
 
 - [expect_column_values_to_be_in_set](#expect_column_values_to_be_in_set)
 - [expect_column_values_to_not_be_in_set](#expect_column_values_to_not_be_in_set)
@@ -114,7 +114,7 @@ Lets consider, i have one table with named, TEST_TABLE.
 - [expect_column_values_to_be_decreasing](#expect_column_values_to_be_decreasing)
 - [expect_column_values_to_be_increasing](#expect_column_values_to_be_increasing)
 
-### String matching
+### String Matching
 
 - [expect_column_value_lengths_to_be_between](#expect_column_value_lengths_to_be_between)
 - [expect_column_value_lengths_to_equal](#expect_column_value_lengths_to_equal)
@@ -127,7 +127,7 @@ Lets consider, i have one table with named, TEST_TABLE.
 - [expect_column_values_to_not_match_regex](#expect_column_values_to_not_match_regex)
 - [expect_column_values_to_not_match_regex_list](#expect_column_values_to_not_match_regex_list)
 
-### Aggregate functions
+### Aggregate Functions
 
 - [expect_column_distinct_count_to_be_greater_than](#expect_column_distinct_count_to_be_greater_than)
 - [expect_column_distinct_count_to_be_less_than](#expect_column_distinct_count_to_be_less_than)
@@ -147,7 +147,7 @@ Lets consider, i have one table with named, TEST_TABLE.
 - [expect_column_sum_to_be_between](#expect_column_sum_to_be_between)
 - [expect_column_unique_value_count_to_be_between](#expect_column_unique_value_count_to_be_between)
 
-### Multi-column
+### Multi-Column
 
 - [expect_column_pair_values_A_to_be_greater_than_B](#expect_column_pair_values_a_to_be_greater_than_b)
 - [expect_column_pair_values_to_be_equal](#expect_column_pair_values_to_be_equal)
@@ -156,7 +156,7 @@ Lets consider, i have one table with named, TEST_TABLE.
 - [expect_multicolumn_sum_to_equal](#expect_multicolumn_sum_to_equal)
 - [expect_select_column_values_to_be_unique_within_record](#expect_select_column_values_to_be_unique_within_record)
 
-### Distributional functions
+### Distributional Functions
 
 - [expect_column_values_to_be_within_n_moving_stdevs](#expect_column_values_to_be_within_n_moving_stdevs)
 - [expect_column_values_to_be_within_n_stdevs](#expect_column_values_to_be_within_n_stdevs)
@@ -164,7 +164,7 @@ Lets consider, i have one table with named, TEST_TABLE.
 
 ## Documentation
 
-### [expect_column_to_exist]
+### [Expect_column_to_exist]
 
 Expect the specified column to exist.
 
@@ -174,7 +174,7 @@ Expect the specified column to exist.
 tests: {{ expect_column_to_exist( 'columnName') }}
 ```
 
-### [expect_row_values_to_have_recent_data]
+### [Expect_row_values_to_have_recent_data]
 
 Expect the model to have rows that are at least as recent as the defined interval prior to the current timestamp. Optionally gives the possibility to apply filters on the results.
 
@@ -188,7 +188,7 @@ Inputs: datepart_ = 'day'
         row_condition = 'id is not null' #optional
 ```
 
-### [expect_grouped_row_values_to_have_recent_data] 
+### [Expect_grouped_row_values_to_have_recent_data] 
 
 Expect the model to have **grouped** rows that are at least as recent as the defined interval prior to the current timestamp.
 Use this to test whether there is recent data for each grouped row defined by `group_by` (which is a list of columns) and a `timestamp_column`. Optionally gives the possibility to apply filters on the results.
@@ -205,7 +205,7 @@ Inputs: group_by = ['group_id', 'other_group_id']
         filterCondition = "id is not null" #optional
 ```
 
-### [expect_table_aggregation_to_equal_other_table]
+### [Expect_table_aggregation_to_equal_other_table]
 
 Expect an (optionally grouped) expression to match the same (or optionally other) expression in a different table.
 
@@ -243,7 +243,7 @@ Inputs: expression = 'max("column_a")'
 
 **Note**: You can also express a **tolerance** factor, either as an absolute tolerable difference, `tolerance`, or as a tolerable % difference `tolerance_percent` expressed as a decimal (i.e 0.05 for 5%).
 
-### [expect_table_column_count_to_be_between]
+### [Expect_table_column_count_to_be_between]
 
 Expect the number of columns in a model to be between two values.
 
@@ -255,7 +255,7 @@ Inputs: minValue = 1
         maxValue = 4 
 ```
 
-### [expect_table_column_count_to_equal_other_table]
+### [Expect_table_column_count_to_equal_other_table]
 
 Expect the number of columns in a model to match another model.
 
@@ -266,7 +266,7 @@ tests: {{ expect_table_column_count_to_equal_other_table( 'comparing_tableName')
 
 ```
 
-### [expect_table_columns_to_not_contain_set]
+### [Expect_table_columns_to_NOT_contain_set]
 
 Expect the columns in a model not to contain a given list.
 
@@ -277,7 +277,7 @@ tests: {{ expect_table_columns_to_not_contain_set( notExpectedColumnList) }}
 Inputs: notExpectedColumnList = ["col_a", "col_b"]
 ```
 
-### [expect_table_columns_to_contain_set]
+### [Expect_table_columns_to_contain_set]
 
 Expect the columns in a model to contain a given list.
 
@@ -289,7 +289,7 @@ Inputs: ExpectedColumnList = ["col_a", "col_b"]
 
 ```
 
-### [expect_table_column_count_to_equal]
+### [Expect_table_column_count_to_equal]
 
 Expect the number of columns in a model to be equal to `expected_number_of_columns`.
 
@@ -300,7 +300,7 @@ tests: {{ expect_table_column_count_to_equal( ExpectedCount ) }}
 Inputs: ExpectedCount = '7'
 ```
 
-### [expect_table_columns_to_match_ordered_list]
+### [Expect_table_columns_to_match_ORdered_list]
 
 Expect the columns to exactly match a specified list.
 
@@ -313,7 +313,7 @@ Inputs:   column_list = ["col_a", "col_b"]
           transform = upper # (Optional)
 ```
 
-### [expect_table_columns_to_match_set]
+### [Expect_table_columns_to_match_set]
 
 Expect the columns in a model to match a given list.
 
@@ -325,7 +325,7 @@ tests: {{ expect_table_columns_to_match_set( ExpectedColumnList) }}
 Inputs: column_list = ["col_a", "col_b"]
 ```
 
-### [expect_table_row_count_to_be_between]
+### [Expect_table_row_count_to_be_between]
 
 Expect the number of rows in a model to be between two values.
 *Applies to:* Object
@@ -339,7 +339,7 @@ Inputs:   minValue = 1
           filterCondition: 'id is not null' # (Optional)
 ```
 
-### [expect_table_row_count_to_equal_other_table]
+### [Expect_table_row_count_to_equal_other_table]
 
 Expect the number of rows in a model match another model.
 
@@ -355,7 +355,7 @@ Inputs:   comparing_tableName = {{ ref('target','other_model') }}
           filterCondition_t2 = "id is not null" # (Optional)
 ```
 
-### [expect_table_row_count_to_equal_other_table_times_factor]
+### [Expect_table_row_count_to_equal_other_table_times_factOR]
 
 Expect the number of rows in a model to match another model times a preconfigured factor.
 
@@ -372,7 +372,7 @@ Inputs:   comparing_tableName = {{ ref('target','other_model') }}
           filterCondition_t2 = "id is not null" # (Optional)
 ```
 
-### [expect_table_row_count_to_equal]
+### [Expect_table_row_count_to_equal]
 
 Expect the number of rows in a model to be equal to `expected_number_of_rows`.
 
@@ -386,7 +386,7 @@ Inputs:   numberOfRecordExpected = '4'
           filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_values_to_be_of_type]
+### [Expect_column_values_to_be_of_type]
 
 Expect a column to be of a specified data type.
 
@@ -398,7 +398,7 @@ tests: {{ expect_column_values_to_be_of_type( columnName, dataType) }}
 Input: dataType = 'date'
 ```
 
-### [expect_column_values_to_be_in_type_list]
+### [Expect_column_values_to_be_in_type_list]
 
 Expect a column to be one of a specified type list.
 
@@ -410,7 +410,7 @@ tests: {{ expect_column_values_to_be_in_type_list( columnName, dataType) }}
 Inputs: dataType = ['date', 'datetime']
 ```
 
-### [expect_column_values_to_have_consistent_casing]
+### [Expect_column_values_to_have_consistent_casing]
 
 Expect a column to have consistent casing. By setting `display_inconsistent_columns` to true, the number of inconsistent values in the column will be displayed in the terminal whereas the inconsistent values themselves will be returned if the SQL compiled test is run.
 
@@ -422,7 +422,7 @@ tests: {{ expect_column_values_to_have_consistent_casing( column_name, display_i
 Input: display_inconsistent_columns = false # (Optional)
 ```
 
-### [expect_column_values_to_be_in_set]
+### [Expect_column_values_to_be_in_set]
 
 Expect each column value to be in a given set.
 
@@ -435,7 +435,7 @@ Inputs: expectedValueList = ['a','b','c']
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_values_to_be_between]
+### [Expect_column_values_to_be_between]
 
 Expect each column value to be between two values.
 
@@ -449,7 +449,7 @@ Inputs: minValue = '0'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_values_to_not_be_in_set]
+### [Expect_column_values_to_NOT_be_in_set]
 
 Expect each column value not to be in a given set.
 
@@ -462,7 +462,7 @@ Inputs: expectedValueList = ['e','f','g']
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_values_to_be_increasing]
+### [Expect_column_values_to_be_increasing]
 
 Expect column values to be increasing.
 
@@ -480,7 +480,7 @@ Inputs: sort_column = date_day
         step = 1 # (Optional. If set, it requires the difference between values to be exactly this step. Requires numeric columns.)
 ```
 
-### [expect_column_values_to_be_decreasing]
+### [Expect_column_values_to_be_decreasing]
 
 Expect column values to be decreasing.
 
@@ -498,7 +498,7 @@ Inputs: sort_column = col_numeric_a
         step = 1 # (Optional. If set, it requires the difference between values to be exactly this step. Requires numeric columns.)
 ```
 
-### [expect_column_value_lengths_to_be_between]
+### [Expect_column_value_lengths_to_be_between]
 
 Expect column entries to be strings with length between a min_value value and a max_value value (inclusive).
 
@@ -512,7 +512,7 @@ Inputs: min_value = '1'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_value_lengths_to_equal]
+### [Expect_column_value_lengths_to_equal]
 
 Expect column entries to be strings with length equal to the provided value.
 
@@ -525,7 +525,7 @@ Inputs: rowsValueLength = '10'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_values_to_match_regex]
+### [Expect_column_values_to_match_reGEx]
 
 Expect column entries to be strings that match a given regular expression. Valid matches can be found anywhere in the string, for example "[at]+" will identify the following strings as expected: "cat", "hat", "aa", "a", and "t", and the following strings as unexpected: "fish", "dog".
 
@@ -545,7 +545,7 @@ Inputs: regex = '[at]+'
         flags = 'i' # (Optional)
 ```
 
-### [expect_column_values_to_not_match_regex]
+### [Expect_column_values_to_NOT_match_reGEx]
 
 Expect column entries to be strings that do NOT match a given regular expression. The regex must not match any portion of the provided string. For example, "[at]+" would identify the following strings as expected: "fish”, "dog”, and the following as unexpected: "cat”, "hat”.
 
@@ -565,7 +565,7 @@ Inputs: regex = "[at]+"
         flags = 'i' # (Optional)
 ```
 
-### [expect_column_values_to_match_regex_list]
+### [Expect_column_values_to_match_reGEx_list]
 
 Expect the column entries to be strings that can be matched to either any of or all of a list of regular expressions. Matches can be anywhere in the string.
 
@@ -586,7 +586,7 @@ Inputs: regex_list = ["@[^.]*", "&[^.]*"]
         flags = 'i' # (Optional)
 ```
 
-### [expect_column_values_to_not_match_regex_list]
+### [Expect_column_values_to_NOT_match_reGEx_list]
 
 Expect the column entries to be strings that do not match any of a list of regular expressions. Matches can be anywhere in the string.
 
@@ -607,7 +607,7 @@ Inputs: regex_list = ["@[^.]*", "&[^.]*"]
         flags = 'i' # (Optional)
 ```
 
-### [expect_column_values_to_match_like_pattern]
+### [Expect_column_values_to_match_like_pattern]
 
 Expect column entries to be strings that match a given SQL `like` pattern.
 
@@ -620,7 +620,7 @@ Inputs: pattern = '%@%'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_values_to_not_match_like_pattern]
+### [Expect_column_values_to_NOT_match_like_pattern]
 
 Expect column entries to be strings that do not match a given SQL `like` pattern.
 
@@ -633,7 +633,7 @@ Inputs: pattern = '%&%'
         row_condition = "id is not null" # (Optional)
 ```
 
-### [expect_column_values_to_match_like_pattern_list]
+### [Expect_column_values_to_match_like_pattern_list]
 
 Expect the column entries to be strings that match any of a list of SQL `like` patterns.
 
@@ -647,7 +647,7 @@ Inputs: patternList = ["%@%", "%&%"]
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_values_to_not_match_like_pattern_list]
+### [Expect_column_values_to_NOT_match_like_pattern_list]
 
 Expect the column entries to be strings that do not match any of a list of SQL `like` patterns.
 
@@ -661,7 +661,7 @@ Inputs: patternList = ["%@%", "%&%"]
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_distinct_count_to_equal]
+### [Expect_column_distinct_count_to_equal]
 
 Expect the number of distinct column values to be equal to a given value.
 
@@ -675,7 +675,7 @@ Inputs: value = '10'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_distinct_count_to_be_greater_than]
+### [Expect_column_distinct_count_to_be_greater_than]
 
 Expect the number of distinct column values to be greater than a given value.
 
@@ -689,7 +689,7 @@ Inputs: value = '10'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_distinct_count_to_be_less_than]
+### [Expect_column_distinct_count_to_be_less_than]
 
 Expect the number of distinct column values to be less than a given value.
 
@@ -703,7 +703,7 @@ Inputs: value = '10'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_distinct_values_to_be_in_set]
+### [Expect_column_distinct_values_to_be_in_set]
 
 Expect the set of distinct column values to be contained by a given set.
 
@@ -716,7 +716,7 @@ Inputs: value_set = ['a','b','c','d']
         row_condition = "id is not null" # (Optional)
 ```
 
-### [expect_column_distinct_values_to_contain_set]
+### [Expect_column_distinct_values_to_contain_set]
 
 Expect the set of distinct column values to contain a given set.
 
@@ -731,7 +731,7 @@ Inputs: value_set = ['a','b']
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_distinct_values_to_equal_set]
+### [Expect_column_distinct_values_to_equal_set]
 
 Expect the set of distinct column values to equal a given set.
 
@@ -746,7 +746,7 @@ Inputs: value_set = ['a','b','c']
         row_condition = "id is not null" # (Optional)
 ```
 
-### [expect_column_distinct_count_to_equal_other_table]
+### [Expect_column_distinct_count_to_equal_other_table]
 
 Expect the number of distinct column values to be equal to number of distinct values in another model.
 
@@ -763,7 +763,7 @@ Inputs:   columnName = 'col_1'
 ```
 
 
-### [expect_column_mean_to_be_between]
+### [Expect_column_mean_to_be_between]
 
 Expect the column mean to be between a min_value value and a max_value value (inclusive).
 
@@ -778,7 +778,7 @@ Inputs: minValue = '0'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_median_to_be_between]
+### [Expect_column_median_to_be_between]
 
 Expect the column median to be between a min_value value and a max_value value (inclusive).
 
@@ -793,7 +793,7 @@ Inputs: minValue = '0'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_quantile_values_to_be_between]
+### [Expect_column_quantile_values_to_be_between]
 
 Expect specific provided column quantiles to be between provided min_value and max_value values.
 
@@ -809,7 +809,7 @@ Inputs: quantile = '.95'
         filterCondition: "id is not null" # (Optional)
 ```
 
-### [expect_column_stdev_to_be_between]
+### [Expect_column_stDEV_to_be_between]
 
 Expect the column standard deviation to be between a min_value value and a max_value value. Uses sample standard deviation (normalized by N-1).
 
@@ -824,7 +824,7 @@ Inputs: minValue = '0'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_unique_value_count_to_be_between]
+### [Expect_column_unique_value_count_to_be_between]
 
 Expect the number of unique values to be between a min_value value and a max_value value.
 
@@ -839,7 +839,7 @@ Inputs: minValue = '2'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_proportion_of_unique_values_to_be_between]
+### [Expect_column_propORtion_of_unique_values_to_be_between]
 
 Expect the proportion of unique values to be between a min_value value and a max_value value.
 
@@ -856,7 +856,7 @@ Inputs: minValue = '0'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_most_common_value_to_be_in_set]
+### [Expect_column_most_common_value_to_be_in_set]
 
 Expect the most common value to be within the designated value set
 
@@ -871,7 +871,7 @@ Inputs: value_set: ['0.5']
         data_type: "decimal" # (Optional. Default is 'decimal')
 ```
 
-### [expect_column_max_to_be_between]
+### [Expect_column_max_to_be_between]
 
 Expect the column max to be between a min and max value
 
@@ -886,7 +886,7 @@ Inputs: minValue = '1'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_min_to_be_between]
+### [Expect_column_min_to_be_between]
 
 Expect the column min to be between a min and max value
 
@@ -901,7 +901,7 @@ Inputs: minValue = 0
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_sum_to_be_between]
+### [Expect_column_sum_to_be_between]
 
 Expect the column to sum to be between a min and max value
 
@@ -916,7 +916,7 @@ Inputs: minValue = 1
         row_condition = "id is not null" # (Optional)
 ```
 
-### [expect_column_pair_values_A_to_be_greater_than_B]
+### [Expect_column_pair_values_A_to_be_greater_than_B]
 
 Expect values in column A to be greater than column B.
 
@@ -931,7 +931,7 @@ Inputs: columnNameA = 'col_numeric_a'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_pair_values_to_be_equal]
+### [Expect_column_pair_values_to_be_equal]
 
 Expect the values in column A to be the same as column B.
 
@@ -945,7 +945,7 @@ Inputs: columnNameA = 'col_numeric_a'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_pair_values_to_be_in_set]
+### [Expect_column_pair_values_to_be_in_set]
 
 Expect paired values from columns A and B to belong to a set of valid pairs.
 
@@ -962,7 +962,7 @@ Inputs: column_A = 'col_numeric_a'
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_select_column_values_to_be_unique_within_record]
+### [Expect_select_column_values_to_be_unique_within_recORd]
 
 Expect the values for each record to be unique across the columns listed. Note that records can be duplicated.
 
@@ -975,7 +975,7 @@ Inputs: column_list = ["col_string_a", "col_string_b"]
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_multicolumn_sum_to_equal]
+### [Expect_multicolumn_sum_to_equal]
 
 Expects that sum of all rows for a set of columns is equal to a specific value
 
@@ -990,7 +990,7 @@ Inputs: column_list = ["col_numeric_a", "col_numeric_b"]
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_compound_columns_to_be_unique]
+### [Expect_compound_columns_to_be_unique]
 
 Expect that the columns are unique together, e.g. a multi-column primary key.
 
@@ -1003,7 +1003,7 @@ Inputs: column_list = ["date_col", "col_string_b"]
         filterCondition = "id is not null" # (Optional)
 ```
 
-### [expect_column_values_to_be_within_n_moving_stdevs]
+### [Expect_column_values_to_be_within_n_moving_stDEVs]
 
 A simple anomaly test based on the assumption that differences between periods in a given time series follow a log-normal distribution.
 Thus, we would expect the logged differences (vs N periods ago) in metric values to be within Z sigma away from a moving average.
@@ -1032,7 +1032,7 @@ Inputs: date_column_name = date
         group_by = [group_id] # (Optional. Default is 'None')
 ```
 
-### [expect_column_values_to_be_within_n_stdevs]
+### [Expect_column_values_to_be_within_n_stDEVs]
 
 Expects (optionally grouped & summed) metric values to be within Z sigma away from the column average
 
@@ -1045,7 +1045,7 @@ Inputs: group_by = ['group_id'] # (Optional. Default is 'None')
         sigma_threshold = '3' # (Optional. Default is 3)
 ```
 
-### [test_missing_dates]
+### [Test_missing_dates]
 
 Check missing dates in given range.
 
@@ -1058,7 +1058,7 @@ Inputs: from = '2024-01-01' # (start of date range)
         to = '2024-01-01' # (end of date range)
 ```
 
-### [test_missing_date_offset]
+### [Test_missing_date_offset]
 
 Check missing dates from current date to offset.
 
